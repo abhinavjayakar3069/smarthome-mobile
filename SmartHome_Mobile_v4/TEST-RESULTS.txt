@@ -1,0 +1,7 @@
+Original upload: 5 passed, 1 failed (missing legacy relay import).
+Corrected test copy with local v4 relay: 6 passed.
+Extended cross-server test suite:
+.......                                                                  [100%]
+7 passed, 5 warnings in 1.11s
+
+Flutter analyze/test/build, physical hardware, live home-to-Render and actual AI inference: not run.
