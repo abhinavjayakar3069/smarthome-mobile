@@ -72,7 +72,6 @@ class Dashboard extends StatelessWidget {
         Row(children:[Expanded(child:_Link(Icons.wifi,'Connection',online?(latency==null?'Connected':'$latency ms'):'Offline',Colors.white)),Expanded(child:_Link(Icons.graphic_eq,'Assistant',online?voiceState:'Unavailable',Colors.white))]),
       ])),
       const SizedBox(height:12),Text('Hub IP: ${ip??'Not reported'}',style:const TextStyle(color:muted,fontSize:12)),
-      ])),
       const SizedBox(height:12),
       Panel(child:Row(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(warning?Icons.warning_amber:Icons.shield_outlined,color:warning?danger:!online||missing>0?amber:mint,size:28),const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
         Text(warning?'Gas / smoke warning':!online?'Monitoring offline':missing>0?'Sensor setup incomplete':'Environmental monitoring',style:const TextStyle(fontWeight:FontWeight.w700)),

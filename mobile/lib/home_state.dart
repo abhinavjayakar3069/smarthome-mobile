@@ -22,7 +22,15 @@ class HomeState extends ChangeNotifier {
   HomeState(){unawaited(_load());}
   Future<void> _load() async {try{final c=await ConnectionConfig.load();if(!_disposed && _generation==0){config=c; reconnect();}}catch(e){if(!_disposed){error='Cannot load settings';notifyListeners();}}}
   Future<void> configure(ConnectionConfig next) async {await next.save(); if(_disposed)return;config=next;snapshot=null;reconnect();}
-  bool? actual(String id) => online ? snapshot?['actuators']?[id]?['state'] as bool? : null;
+  bool? actual(String id) {
+    if (!online) return null;
+    final actuators = snapshot?['actuators'];
+    if (actuators is! Map) return null;
+    final device = actuators[id];
+    if (device is! Map) return null;
+    final value = device['state'];
+    return value is bool ? value : null;
+  }
   bool? shown(String id) => pending[id]?.desired ?? actual(id);
   void reconnect(){if(_disposed)return;_generation++;_attempt=0;_disconnect();unawaited(_connect(_generation));}
   void _disconnect(){_retry?.cancel();_ping?.cancel();_socket?.close();_socket=null;online=false;latency=null;route='';base='';_lastPong=null;_epoch=null;_revision=-1;snapshot=null;
