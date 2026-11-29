@@ -9,9 +9,6 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    defaults:
-      run:
-        working-directory: SmartHome_Mobile_v4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,19 +22,21 @@ jobs:
         with:
           flutter-version: '3.32.8'
           channel: stable
-      - run: flutter doctor -v
+      - name: Flutter diagnostics
+        run: flutter doctor -v
+        continue-on-error: true
       - run: python mobile/bootstrap.py --android-only
-      - working-directory: SmartHome_Mobile_v4/mobile
+      - working-directory: mobile
         run: flutter analyze --no-fatal-infos --no-fatal-warnings
-      - working-directory: SmartHome_Mobile_v4/mobile
+      - working-directory: mobile
         run: flutter test
-      - working-directory: SmartHome_Mobile_v4/mobile
+      - working-directory: mobile
         run: flutter build apk --debug
       - name: Verify APK exists
         run: test -s mobile/build/app/outputs/flutter-apk/app-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: SmartHome-Android-test-apk
-          path: SmartHome_Mobile_v4/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 14
